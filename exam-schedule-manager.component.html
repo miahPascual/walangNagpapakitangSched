@@ -1,0 +1,137 @@
+<h2 style="text-align:center;">Exam Schedule</h2>
+
+<table class="exam-table">
+  <thead>
+    <tr>
+      <th>CODE</th>
+      <th>VERSION</th>
+      <th>SUBJECT ID</th>
+      <th>DESCRIPTIVE TITLE</th>
+      <th>COURSE</th>
+      <th>LEC</th>
+      <th>OE</th>
+      <th>DEPT</th>
+      <th>DAY</th>
+      <th>TIME</th>
+      <th>ROOM</th>
+      <th>INSTRUCTOR</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let exam of exams">
+      <td>{{ exam.code }}</td>
+      <td>{{ exam.version }}</td>
+      <td>{{ exam.subjectId }}</td>
+      <td>{{ exam.title }}</td>
+      <td>{{ exam.course }}</td>
+      <td>{{ exam.lec }}</td>
+      <td>{{ exam.oe }}</td>
+      <td>{{ exam.dept }}</td>
+      <td>{{ exam.day }}</td>
+      <td>{{ exam.time }}</td>
+      <td>{{ exam.room }}</td>
+      <td>{{ exam.instructor }}</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+<div class="schedule-container">
+  <h2>📅 Exam Schedule Manager</h2>
+
+  <!-- Import Button -->
+  <button (click)="importData()" class="btn-import">📂 Import Data</button>
+
+  <!-- Generate Button -->
+  <button (click)="generateExamSchedule()" class="btn-generate">⚙️ Generate Schedule</button>
+
+  <hr>
+
+  <!-- Show imported exam count -->
+  <p *ngIf="exams.length > 0">
+    ✅ Imported {{ exams.length }} exams
+  </p>
+
+</div>
+<!--   
+  <div class="schedule-container" *ngIf="generatedSchedule.length > 0">
+  <table class="timetable">
+    <thead>
+      <tr>
+        <th>Course</th>
+        <th *ngFor="let time of times">{{ time }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let course of courses">
+        <td class="course-cell">{{ course }}</td>
+        <td *ngFor="let time of times" class="schedule-cell">
+          <div
+            *ngFor="let sched of generatedSchedule"
+            [ngClass]="{
+              'subject-box': sched.course === course && sched.time === time,
+              'blue': sched.color === 'blue',
+              'yellow': sched.color === 'yellow',
+              'pink': sched.color === 'pink',
+              'purple': sched.color === 'purple'
+            }"
+          >
+            <div *ngIf="sched.course === course && sched.time === time" class="subject">
+              <strong>{{ sched.subject }}</strong><br />
+              <small>{{ sched.room }}</small>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div> -->
+  <!-- Generated Schedule Table -->
+ <!-- <table *ngIf="generatedSchedule.length > 0" class="schedule-table">
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>Time</th>
+        <th>Room</th>
+        <th>Course</th>
+        <th>Subject</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let sched of generatedSchedule">
+        <td>{{ sched.day }}</td>
+        <td>{{ sched.time }}</td>
+        <td>{{ sched.room }}</td>
+        <td>{{ sched.course }}</td>
+        <td>{{ sched.subject }}</td>
+      </tr>
+    </tbody>
+  </table>  -->
+
+
+
+
+<div class="schedule-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Section</th>
+        <th *ngFor="let time of timeSlots">{{ time }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of scheduleData">
+        <td class="section">{{ row.section }}</td>
+        <td *ngFor="let cell of row.schedule" [ngStyle]="{ 'background-color': cell?.color || 'white' }">
+          {{ cell?.subjectCode }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+
